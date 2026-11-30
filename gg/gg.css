@@ -143,3 +143,32 @@ h1,h2,h3{margin:0}
   .cta{padding:40px 22px}.ft-g{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.ann-track,.gal-track{animation:none}.js [data-r]{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* New Year 2027 combo banners (homepage, above the hero) */
+.nyb{background:#FFF6EC;padding:18px 0 0}
+.nyb-frame{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1376/680;max-height:66vh;background:var(--navy-deep);box-shadow:var(--shadow)}
+.nyb-slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+.nyb-slide.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.nyb-slide img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.nyb-slide figcaption{position:absolute;left:22px;bottom:22px;max-width:min(520px,60%);padding:12px 16px;border-radius:14px;background:rgba(20,40,77,.78);backdrop-filter:blur(6px);color:#fff}
+.nyb-k{display:block;font:800 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#F7D77A}
+.nyb-t{display:block;margin-top:4px;font:600 clamp(15px,1.6vw,20px)/1.25 var(--serif)}
+.nyb-cta{position:absolute;right:22px;bottom:22px;display:flex;gap:10px;z-index:2}
+.nyb-ghost{background:rgba(255,255,255,.92);color:var(--navy-deep)}
+.nyb-nav{position:absolute;top:50%;translate:0 -50%;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--navy-deep);font:700 26px/1 var(--sans);cursor:pointer;box-shadow:var(--shadow)}
+.nyb-nav.prev{left:14px}.nyb-nav.next{right:14px}
+.nyb-nav:focus-visible,.nyb-dots button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.nyb-dots{display:flex;justify-content:center;gap:8px;padding:12px 0 0}
+.nyb-dots button{width:9px;height:9px;padding:0;border-radius:99px;border:0;background:#D8CFC2;cursor:pointer;transition:width .25s,background .25s}
+.nyb-dots button.on{width:26px;background:var(--accent)}
+@media (max-width:760px){
+  .nyb{padding-top:12px}
+  .nyb-frame{border-radius:16px}
+  .nyb-slide figcaption{display:none}
+  .nyb-cta{position:static;justify-content:center;flex-wrap:wrap;padding:12px 0 0}
+  .nyb-frame{overflow:visible;aspect-ratio:auto;background:none;box-shadow:none}
+  .nyb-slide{position:absolute;top:0;left:0;right:0;aspect-ratio:1376/768;border-radius:16px;overflow:hidden}
+  .nyb-frame::before{content:"";display:block;aspect-ratio:1376/768}
+  .nyb-nav{top:calc((100vw - 40px) * 768 / 1376 / 2);width:34px;height:34px;font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){.nyb-slide,.nyb-slide.on{transition:none}}

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/gg/gg.css?v=1">
+<link rel="stylesheet" href="/gg/gg.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -31,6 +31,28 @@
 <noscript><p style="padding:14px;text-align:center"><a href="/about.html">About</a> &middot; <a href="/events.html">Events</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="https://giftingneeds.org/storefront/">Storefront</a></p></noscript>
 
 <main id="main">
+<!-- New Year 2027 combo banners -->
+<section class="nyb" aria-roledescription="carousel" aria-label="New Year 2027 gift combos"><div class="wrap">
+  <div class="nyb-frame">
+    <figure class="nyb-slide on" aria-roledescription="slide" aria-label="1 of 3">
+      <img srcset="/images/gg/ny27-combo-winter-760.webp 760w, /images/gg/ny27-combo-winter-1376.webp 1376w" sizes="(max-width:1240px) calc(100vw - 40px), 1200px" src="/images/gg/ny27-combo-winter-1376.webp" width="1376" height="768" fetchpriority="high" alt="Five winter wear gift combos in open gift boxes: puffer jacket with muffler, beanie and gloves; hoodie with fleece blanket and flask; windcheater with backpack and bottle; sweater with shawl and mug; fleece jacket with cap, socks and gloves">
+      <figcaption><span class="nyb-k">New Year 2027 &middot; Winter wear combos</span><span class="nyb-t">Jackets, hoodies &amp; woollens, boxed and branded</span></figcaption>
+    </figure>
+    <figure class="nyb-slide" aria-roledescription="slide" aria-label="2 of 3">
+      <img srcset="/images/gg/ny27-combo-desk-760.webp 760w, /images/gg/ny27-combo-desk-1376.webp 1376w" sizes="(max-width:1240px) calc(100vw - 40px), 1200px" src="/images/gg/ny27-combo-desk-1376.webp" width="1376" height="768" loading="lazy" alt="Five desk and tech gift combos: diary, pen and 2027 calendar; speaker, earbuds and power bank; desk lamp, pen stand and card holder; smartwatch, wallet and keychain; bottle, mug and muffler">
+      <figcaption><span class="nyb-k">New Year 2027 &middot; Desk &amp; tech combos</span><span class="nyb-t">Diaries, calendars, speakers &amp; more, with your logo</span></figcaption>
+    </figure>
+    <figure class="nyb-slide" aria-roledescription="slide" aria-label="3 of 3">
+      <img srcset="/images/gg/ny27-combo-gourmet-760.webp 760w, /images/gg/ny27-combo-gourmet-1376.webp 1376w" sizes="(max-width:1240px) calc(100vw - 40px), 1200px" src="/images/gg/ny27-combo-gourmet-1376.webp" width="1376" height="768" loading="lazy" alt="Five gourmet and winter warmer combos: dry fruit jars with chocolates; hot chocolate with mugs and muffler; tea tins with teapot and honey; coffee set with French press and flask; dry fruit tray with candles and fleece blanket">
+      <figcaption><span class="nyb-k">New Year 2027 &middot; Gourmet &amp; warmer combos</span><span class="nyb-t">Dry fruits, teas, coffee &amp; cosy add-ons</span></figcaption>
+    </figure>
+    <div class="nyb-cta"><a class="btn btn-amber" href="#enquire">Get a combo quote &rarr;</a><a class="btn nyb-ghost" href="https://giftingneeds.org/storefront/">Browse 2027 gifts</a></div>
+    <button class="nyb-nav prev" type="button" aria-label="Previous banner">&#8249;</button>
+    <button class="nyb-nav next" type="button" aria-label="Next banner">&#8250;</button>
+  </div>
+  <div class="nyb-dots" role="tablist" aria-label="Choose a banner"><button type="button" class="on" aria-label="Winter wear combos"></button><button type="button" aria-label="Desk and tech combos"></button><button type="button" aria-label="Gourmet and warmer combos"></button></div>
+</div></section>
+
 <!-- hero -->
 <section class="hero"><div class="wrap hero-in">
   <div>
@@ -154,5 +176,29 @@
 
 <div id="gg-footer"></div>
 <script src="/gg/gg.js?v=1"></script>
+<script>
+/* New Year combo banners: crossfade every 6 s, pause on hover/focus, no autoplay for reduced motion */
+(function(){
+  var root=document.querySelector('.nyb'); if(!root) return;
+  var slides=root.querySelectorAll('.nyb-slide'), dots=root.querySelectorAll('.nyb-dots button'), i=0, timer=null;
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(n){
+    i=(n+slides.length)%slides.length;
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k===i?'false':'true');
+      var im=s.querySelector('img'); if(k===i&&im.loading==='lazy') im.loading='eager';});
+    dots.forEach(function(d,k){d.classList.toggle('on',k===i);d.setAttribute('aria-selected',k===i?'true':'false');});
+  }
+  function play(){ if(!still&&!timer) timer=setInterval(function(){go(i+1);},6000); }
+  function stop(){ clearInterval(timer); timer=null; }
+  root.querySelector('.prev').addEventListener('click',function(){go(i-1);});
+  root.querySelector('.next').addEventListener('click',function(){go(i+1);});
+  dots.forEach(function(d,k){d.addEventListener('click',function(){go(k);});});
+  root.addEventListener('mouseenter',stop); root.addEventListener('mouseleave',play);
+  root.addEventListener('focusin',stop); root.addEventListener('focusout',play);
+  var x0=null; root.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  root.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) go(i+(dx<0?1:-1)); x0=null; });
+  go(0); play();
+})();
+</script>
 </body>
 </html>
