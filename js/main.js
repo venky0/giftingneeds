@@ -669,7 +669,7 @@ function initClientTicker() {
    ============================================================ */
 // Season picks for corporate gifting, best-suited first.
 const XMAS_RANK = { p7: 1, p8: 2, p4: 3, p6: 4, p12: 5, p11: 6, p2: 7, p3: 8, p1: 9, p10: 10, p5: 11, p9: 12, p13: 13 };
-const XMAS_BADGE = { p7: 'New Year pick', p8: 'New Year pick', p4: 'Christmas pick', p6: 'Christmas pick', p12: 'Christmas pick', p11: 'Christmas pick', p2: 'Christmas pick', p3: 'Christmas pick', p1: 'Christmas pick' };
+const XMAS_BADGE = { p7: 'New Year pick', p8: 'New Year pick', p4: 'New Year pick', p6: 'New Year pick', p12: 'New Year pick', p11: 'New Year pick', p2: 'New Year pick', p3: 'New Year pick', p1: 'New Year pick' };
 
 
 let PRODUCTS_DATA = [
@@ -822,12 +822,12 @@ let PRODUCTS_DATA = [
     category: 'hampers',
     categoryLabel: 'Festive & Gourmet Hampers',
     badge: 'festive',
-    badgeText: 'Christmas Special',
+    badgeText: 'New Year Special',
     title: 'Royal Mysore Gold Sweets & Nut Hamper',
     price: 1850,
     minQty: 25,
     icon: '🎁',
-    image: 'images/xmas/gourmet-sm.webp',
+    image: 'images/gg/hero-tea.webp',
     desc: 'A gourmet festive celebration in a gold-foiled box — premium cashews, almonds, pistachios, organic forest honey and handmade chocolates. Pure festive delight, made to your budget and branding.',
     specs: { 'Packaging': 'Premium Gold-Foiled Rigged Gift Box', 'Box Size': '32cm x 24cm x 8cm', 'Inclusions': '5 gourmet jars', 'Shelf Life': '90 Days' }
   },
@@ -951,7 +951,7 @@ function initProductCatalog() {
     } else if (activeFilters.sort === 'price-high') {
       filtered.sort((a, b) => b.price - a.price);
     } else if (activeFilters.sort === 'popular') {
-      // Christmas & New Year picks first, then the usual bestsellers
+      // New Year & winter picks first, then the usual bestsellers
       filtered.sort((a, b) => (XMAS_RANK[a.id] || 99) - (XMAS_RANK[b.id] || 99) ||
         (b.badge === 'popular' ? 1 : 0) - (a.badge === 'popular' ? 1 : 0));
     }
@@ -980,7 +980,7 @@ function initProductCatalog() {
       let badgeHTML = '';
       if (XMAS_BADGE[product.id] && activeFilters.sort === 'popular') {
         const ny = XMAS_BADGE[product.id] === 'New Year pick';
-        badgeHTML = `<span class="product-card-badge ${ny ? 'badge-ny' : 'badge-xmas'}">🎄 ${XMAS_BADGE[product.id]}</span>`;
+        badgeHTML = `<span class="product-card-badge ${ny ? 'badge-ny' : 'badge-xmas'}">✨ ${XMAS_BADGE[product.id]}</span>`;
       } else if (product.badge) {
         let badgeClass = 'badge-new';
         if (product.badge === 'popular') badgeClass = 'badge-popular';

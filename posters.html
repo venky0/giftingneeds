@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="css/style.css?v=1.1">
   <link rel="stylesheet" href="css/diwali.css?v=1.2">
-  <link rel="stylesheet" href="css/xmas.css?v=1.0">
+  <link rel="stylesheet" href="css/xmas.css?v=1.1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -438,12 +438,12 @@
   <meta property="og:url" content="https://giftingneeds.in/posters.html">
   <meta property="og:title" content="Posters | Corporate Gifting Categories — Gifting Needs">
   <meta property="og:description" content="Browse all 46 corporate gifting poster categories — chocolate hampers, dry fruits, tech gadgets, apparel, drinkware and more. Pan-India delivery with custom branding.">
-  <meta property="og:image" content="https://giftingneeds.in/images/xmas/hero.webp">
-  <meta property="og:image:alt" content="Gifting Needs Christmas and New Year corporate gift hampers">
+  <meta property="og:image" content="https://giftingneeds.in/images/gg/og-newyear-2027-v3.jpg">
+  <meta property="og:image:alt" content="Gifting Needs: institutional B2B and corporate gifting solutions, with winter gifting and New Year 2027 collections. Bulk orders, pan-India delivery.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Posters | Corporate Gifting Categories — Gifting Needs">
   <meta name="twitter:description" content="Browse all 46 corporate gifting poster categories — chocolate hampers, dry fruits, tech gadgets, apparel, drinkware and more. Pan-India delivery with custom branding.">
-  <meta name="twitter:image" content="https://giftingneeds.in/images/xmas/hero.webp">
+  <meta name="twitter:image" content="https://giftingneeds.in/images/gg/og-newyear-2027-v3.jpg">
   <meta name="theme-color" content="#171230">
 </head>
 <body>
@@ -462,7 +462,7 @@
   <div class="announcement-bar-mockup">
     <div class="container announcement-flex">
       <div class="announcement-left">
-        <span style="color:#C97B14; font-size:12px;">🎄</span>
+        <span style="color:#C97B14; font-size:12px;">❄️</span>
         <span class="countdown-strip" data-countdown></span>
       </div>
       <div class="announcement-right">
@@ -482,7 +482,7 @@
       </a>
       <nav class="nav-links" id="main-navigation">
         <a href="index.html" class="nav-link" id="nav-home">Home</a>
-        <a href="products.html#festive" class="nav-link xm-nav" id="nav-festive">Christmas &amp; New Year</a>
+        <a href="products.html#festive" class="nav-link xm-nav" id="nav-festive">New Year &amp; Winter</a>
         <a href="products.html" class="nav-link" id="nav-products">Products</a>
         <a href="posters.html" class="nav-link active" id="nav-posters">Posters</a>
         <a href="solutions.html" class="nav-link" id="nav-solutions">Custom Kits</a>
@@ -594,9 +594,9 @@
   </div>
 
   <!-- SCRIPTS -->
-  <script src="js/api.js?v=1.2"></script>
+  <script src="js/api.js?v=1.3"></script>
   <script src="js/leads.js?v=1.1"></script>
-  <script src="js/main.js?v=1.2"></script>
+  <script src="js/main.js?v=1.3"></script>
   <script src="js/xmas.js?v=1.0"></script>
   <script>
   // ============================================================
@@ -659,6 +659,23 @@
     {id:'welcome-kits', name:'Welcome Kits & Joining Kits', icon:'🎒', group:'corporate-programs', description:'Impressive employee onboarding kits with branded stationery, drinkware, tech and more.', tags:['Welcome Kit','Onboarding','Joining','Employee'], images:['WhatsApp Image 2026-07-28 at 5.30.27 PM.jpeg','WhatsApp Image 2026-07-28 at 5.30.27 PM (1).jpeg','WhatsApp Image 2026-07-28 at 5.30.11 PM (1).jpeg']},
     {id:'executive-gifts', name:'Executive Gifts', icon:'💼', group:'corporate-programs', description:'Ultra-premium executive gift sets for CXOs, VVIPs and special occasions.', tags:['Executive','VVIP','Premium','Corporate'], images:['WhatsApp Image 2026-07-28 at 5.30.27 PM (2).jpeg','WhatsApp Image 2026-07-28 at 5.30.14 PM.jpeg','WhatsApp Image 2026-07-28 at 5.30.27 PM (3).jpeg']},
   ];
+
+  // New Year & winter season: Christmas and Diwali posters stay out of sight.
+  (function () {
+    var OFF = /diwali|christmas|xmas|santa|diya/i;
+    for (var i = CATEGORIES.length - 1; i >= 0; i--) {
+      var c = CATEGORIES[i];
+      if (/^(christmas-gifts|diwali-gifting|diyas-candles|brass-diwali|poster-diwali-corporate)$/.test(c.id) || OFF.test(c.name)) { CATEGORIES.splice(i, 1); continue; }
+      c.images = (c.images || []).filter(function (n) { return !OFF.test(n); });
+      if (!c.images.length) { CATEGORIES.splice(i, 1); continue; }
+      c.tags = (c.tags || []).filter(function (t) { return !OFF.test(t); });
+      c.description = (c.description || '').replace(/ diya candles/gi, ' candles').replace(/Diwali/gi, 'festive');
+    }
+    GROUPS.forEach(function (g) { if (g.id === 'festive') { g.icon = '🎆'; g.label = 'New Year & Winter'; } });
+    for (var j = GROUPS.length - 1; j >= 0; j--) {
+      if (!CATEGORIES.some(function (c) { return c.group === GROUPS[j].id; })) GROUPS.splice(j, 1);
+    }
+  })();
 
   // ---- State ----
   let activeGroup = 'all';
@@ -935,7 +952,7 @@
           <h4 class="footer-title">Quick Links</h4>
           <ul class="footer-links-list">
             <li><a href="index.html" class="footer-link">Home Overview</a>
-            <a href="products.html#festive" class="footer-link">Christmas &amp; New Year Gifts</a></li>
+            <a href="products.html#festive" class="footer-link">New Year &amp; Winter Gifts</a></li>
             <li><a href="products.html" class="footer-link">Product Catalog</a></li>
             <li><a href="posters.html" class="footer-link">Posters</a></li>
             <li><a href="solutions.html" class="footer-link">Box Customizer</a></li>
@@ -970,11 +987,11 @@
   </div>
 
   <!-- Sticky Christmas & New Year quote bar -->
-  <div class="quote-bar" role="complementary" aria-label="Get a Christmas and New Year quote">
-    <p><strong>Christmas &amp; New Year orders are open.</strong> Book early for the best delivery slots.</p>
+  <div class="quote-bar" role="complementary" aria-label="Get a New Year and winter quote">
+    <p><strong>New Year 2027 &amp; winter orders are open.</strong> Book early for the best delivery slots.</p>
     <div class="qb-actions">
-      <a class="btn btn-gold" href="products.html#festive">See Christmas gifts</a>
-      <a class="btn btn-outline" href="https://wa.me/916361054099?text=Hi%20Gifting%20Needs%2C%20we%20need%20a%20Christmas%20%26%20New%20Year%20bulk%20quote."
+      <a class="btn btn-gold" href="products.html#festive">See New Year gifts</a>
+      <a class="btn btn-outline" href="https://wa.me/916361054099?text=Hi%20Gifting%20Needs%2C%20we%20need%20a%20New%20Year%20%26%20winter%20bulk%20quote."
          target="_blank" rel="noopener">WhatsApp us</a>
     </div>
   </div>

@@ -21,7 +21,7 @@ header .tag{color:var(--ny-gold2)}
 
 /* hero: the New Year picture and a midnight tint */
 .festive-hero{background:linear-gradient(100deg,rgba(6,12,30,.95) 0%,rgba(6,12,30,.72) 46%,rgba(6,12,30,.08) 100%),
-  url(/assets/xmas/new-year.webp) center/cover,var(--ny-night)}
+  url(/assets/ny/winter-combos.webp) center/cover,var(--ny-night)}
 .festive-hero:before{border-color:#e3b64f66}
 .festive-copy h2 em{color:var(--ny-gold2)}
 .ny-year{color:var(--ny-gold2);font-style:normal;letter-spacing:-.02em}

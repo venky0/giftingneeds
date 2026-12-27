@@ -68,7 +68,7 @@
 .countdown-strip .cd-label { color: #E3B64F; }
 .countdown-unit b { color: #fff; }
 .nav-link.xm-nav, .nav-link-mockup.xm-nav { color: var(--gold) !important; font-weight: 700 !important; }
-.nav-link.xm-nav::before, .nav-link-mockup.xm-nav::before { content: "🎄 "; }
+.nav-link.xm-nav::before, .nav-link-mockup.xm-nav::before { content: "❄️ "; }
 
 /* quote bar */
 .quote-bar { background: linear-gradient(90deg, #0A2118, #14472F) !important; }

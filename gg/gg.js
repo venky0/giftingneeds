@@ -11,7 +11,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 
-  var CATS = [['New Year 2027', SHOP + '?s=pa&q=planner'], ['Festive', '/#occasions'], ['Onboarding', '/#occasions'],
+  var CATS = [['New Year 2027', SHOP + '?s=pa&q=planner'], ['Winter', SHOP + '?q=winter'], ['Onboarding', '/#occasions'],
     ['Awards', '/#occasions'], ['Client', '/#occasions'], ['Eco', SHOP + '?c=Home%20%26%20Decor'],
     ['Gourmet', SHOP + '?c=Gourmet%20%26%20Hampers'], ['Events', '/events.html']];
 
