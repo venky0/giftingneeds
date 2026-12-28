@@ -17,7 +17,7 @@
 
   function ann() {
     var items = ['<b>Free logo branding</b> on every order', 'Minimum order <b>25 units</b>',
-      '<b>New Year 2027</b> gifting &middot; ring in 2027 in <b class="gg-days"></b> days', 'Delivered <b>across India</b>',
+      '<b>New Year 2027</b> gifting <span class="gg-ring"></span>', 'Delivered <b>across India</b>',
       'Branded in our <b>own workshop</b>'];
     var html = items.map(function (t) { return '<span><i></i>' + t + '</span>'; }).join('');
     return '<div class="ann" role="region" aria-label="Announcements"><div class="ann-track">' + html + html + '</div></div>';
@@ -35,7 +35,7 @@
       '<button class="hd-burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div>' +
       '<nav class="cats" aria-label="Categories">' + CATS.map(function (c, i) {
         return '<a href="' + c[1] + '">' + c[0] + '</a>'; }).join('') +
-        '<a class="now" href="' + SHOP + '">&#127878; New Year 2027</a></nav>' +
+        '<a class="now" href="' + SHOP + '">Shop New Year picks</a></nav>' +
       '<div class="sheet" id="gg-sheet"><a href="/#process">How it works</a><a href="/#collection">Collection</a>' +
         '<a href="' + SHOP + '">Storefront</a><a href="/events.html">Events</a><a href="/about.html">About</a><a href="/contact.html">Contact</a>' +
         '<a class="btn btn-amber" style="margin-top:12px;justify-content:center" href="/#enquire">Request a quote &rarr;</a></div>' +
@@ -51,7 +51,7 @@
       '<div><h4>Shop</h4><a href="' + SHOP + '">Storefront</a><a href="https://giftingneeds.org/catalogues">Catalogues</a><a href="https://giftingneeds.org/posters">Posters</a><a href="/products.html">Products</a></div>' +
       '<div><h4>Talk to us</h4><a href="tel:+916361054099">+91 63610 54099</a><a href="mailto:sales@giftingneeds.in">sales@giftingneeds.in</a>' +
       '<a href="https://wa.me/916361054099?text=Hi%20Gifting%20Needs%2C%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">WhatsApp us</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></div>' +
-      '<div class="ft-b"><span>&copy; 2026 Gifting Needs &middot; Bengaluru</span><span>Free logo branding &middot; MOQ from 25 units &middot; Pan-India delivery</span></div></div></footer>';
+      '<div class="ft-b"><span>&copy; ' + new Date().getFullYear() + ' Gifting Needs &middot; Bengaluru</span><span>Free logo branding &middot; MOQ from 25 units &middot; Pan-India delivery</span></div></div></footer>';
   }
 
   function mount(id, html) { var el = document.getElementById(id); if (el) el.outerHTML = html; }
@@ -64,6 +64,8 @@
   function tick() {
     var ms = TARGET - Date.now(), p = parts(ms);
     $$('.gg-days').forEach(function (e) { e.textContent = p.d; });
+    var ring = ms <= 0 ? 'is here' : p.d > 1 ? '\u00b7 ring in 2027 in ' + p.d + ' days' : p.d === 1 ? '\u00b7 ring in 2027 in 1 day' : '\u00b7 ring in 2027 tonight';
+    $$('.gg-ring').forEach(function (e) { if (e.textContent !== ring) e.textContent = ring; });
     $$('[data-cd]').forEach(function (box) {
       if (ms <= 0) { box.innerHTML = '<p class="cd-done">Happy New Year 2027! ✨</p>'; return; }
       box.innerHTML = [['d', 'Days'], ['h', 'Hours'], ['m', 'Minutes'], ['s', 'Seconds']].map(function (u) {
