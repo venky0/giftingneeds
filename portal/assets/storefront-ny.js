@@ -14,7 +14,7 @@
   ribbon.className = 'ny-ribbon';
   ribbon.setAttribute('role', 'region');
   ribbon.setAttribute('aria-label', 'New Year 2027 gifting');
-  ribbon.innerHTML = '<span>🎆 <b>New Year 2027 gifting</b> · Free logo branding · Pan-India delivery</span>' +
+  ribbon.innerHTML = '<span><b>New Year 2027<i> gifting</i></b><i> · Free logo branding · Pan-India delivery</i></span>' +
                      '<span class="ny-left"></span><button type="button" aria-label="Dismiss">×</button>';
   ribbon.hidden = dismissed;
   document.body.insertBefore(ribbon, document.body.firstChild);
@@ -27,15 +27,14 @@
   var copy = document.querySelector('.festive-copy');
   var holder = document.createElement('div');
   if (copy) {
-    var anchor = copy.querySelector('.festive-button');
-    copy.insertBefore(holder, anchor);
+    (copy.querySelector('.ny-slot') || copy).appendChild(holder);
   }
 
   function render() {
     var ms = TARGET - Date.now(), p = parts(ms), left = ribbon.querySelector('.ny-left');
     if (ms <= 0) {
       left.textContent = 'Happy New Year 2027!';
-      holder.innerHTML = '<p class="ny-done">Happy New Year 2027 ✨</p>';
+      holder.innerHTML = '<p class="ny-done">Happy New Year 2027</p>';
       return;
     }
     left.textContent = 'Ring in 2027 in ' + p.d + 'd ' + pad(p.h) + 'h ' + pad(p.m) + 'm';
@@ -51,7 +50,7 @@
   var mode = document.querySelector('.xs-mode');
   if (mode) {
     [].forEach.call(mode.querySelectorAll('button'), function (b) {
-      b.textContent = b.textContent.replace('🎄', '🎆').replace(/Season picks/g, 'New Year picks').replace(/season picks/g, 'New Year picks');
+      b.textContent = b.textContent.replace(/Season picks/g, 'New Year picks').replace(/season picks/g, 'New Year picks');
     });
   }
 })();

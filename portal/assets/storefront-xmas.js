@@ -26,7 +26,7 @@
   var nw=DATA.filter(function(d){return d.w}).length;
   var bar=document.querySelector('.bar');
   var box=document.createElement('div');box.className='xs-mode';
-  box.innerHTML='<button type="button" data-m="first" class="on">🎆 New Year picks first</button>'+(nw?'<button type="button" data-m="new" class="xs-new">✨ New for 2027 ('+nw.toLocaleString('en-IN')+')</button>':'')+'<button type="button" data-m="only">Only season picks ('+n.toLocaleString('en-IN')+')</button><button type="button" data-m="off">All products</button>';
+  box.innerHTML='<button type="button" data-m="first" class="on">New Year picks first</button>'+(nw?'<button type="button" data-m="new" class="xs-new">New for 2027 ('+nw.toLocaleString('en-IN')+')</button>':'')+'<button type="button" data-m="only">Only season picks ('+n.toLocaleString('en-IN')+')</button><button type="button" data-m="off">All products</button>';
   bar.appendChild(box);
   box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
     [].forEach.call(box.children,function(x){x.classList.toggle('on',x===b)});shown=60;paint();});
@@ -38,8 +38,8 @@
     window.card=function(d){
       var h=cardHtml(d);
       if(!d.x||mode==='off') return h;
-      if(d.w) return h.replace('<div class="ph">','<div class="ph"><span class="xs-pick new">✨ New for 2027</span>');
-      return h.replace('<div class="ph">','<div class="ph"><span class="xs-pick ny">🎆 New Year pick</span>');
+      if(d.w) return h.replace('<div class="ph">','<div class="ph"><span class="xs-pick new">New for 2027</span>');
+      return h.replace('<div class="ph">','<div class="ph"><span class="xs-pick ny">New Year pick</span>');
     };
   }
   shown=60;paint();

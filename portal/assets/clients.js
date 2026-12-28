@@ -42,6 +42,24 @@ const ClientPortal = (() => {
   }
 
 
+  // What the season hides, and what was never a catalogue.
+  const HIDE = /diwali|deepavali|christmas|x-?mas|\bpuja\b|\bcost\b|^\./i;
+
+  /** "Gourmet & Hampers - Chocolate (3).pdf" reads as "Chocolate 3" under its own heading. */
+  function niceName(name, group) {
+    let n = String(name).replace(/%20/g, ' ').replace(/\.(pdf|pptx?|xlsx?|docx?)$/i, '').replace(/_/g, ' ');
+    if (group && n.toLowerCase().startsWith(group.toLowerCase() + ' - ')) n = n.slice(group.length + 3);
+    return n.replace(/\s*\((\d+)\)\s*$/, ' $1').replace(/\s{2,}/g, ' ').trim() || name;
+  }
+
+  function tidy(groups) {
+    return groups.map(g => {
+      const label = g.label.replace(/^(diwali|christmas)\b.*?catalogues?$/i, 'Brand & supplier catalogues');
+      return { label, files: g.files.filter(f => !HIDE.test(f.name)).map(f => ({ ...f, name: niceName(f.name, g.label) }))
+        .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true, sensitivity: 'base' })) };
+    }).filter(g => g.files.length);
+  }
+
   function fileRow(f) {
     const meta = [niceSize(f.size), niceDate(f.modified)].filter(Boolean).join(' · ');
     return `
@@ -50,14 +68,14 @@ const ClientPortal = (() => {
           <span class="portal-file-label">${esc(f.name)}</span>
           ${meta ? `<span class="portal-file-note">${esc(meta)}</span>` : ''}
         </div>
-        <a class="btn btn-outline portal-file-dl"
+        <a class="portal-file-dl" aria-label="Download ${esc(f.name)}"
            href="/api/file/${encodeURIComponent(f.id)}">Download</a>
       </li>`;
   }
 
   function render(data) {
     const root = $('portal-root');
-    const groups = data.groups || [];
+    const groups = tidy(data.groups || []);
     const total = groups.reduce((n, g) => n + g.files.length, 0);
 
     if (!total) {
